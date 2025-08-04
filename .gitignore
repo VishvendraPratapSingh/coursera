@@ -1,0 +1,5 @@
+node_modules
+readme.md
+coursify/node_modules/
+.env
+.DS_Store
