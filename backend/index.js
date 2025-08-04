@@ -18,6 +18,7 @@ app.get("/", (req, res) => {
 
 var database = [];
 
+/*
 function generateToken(length = 16) {
   let token = "";
   let option = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
@@ -27,6 +28,7 @@ function generateToken(length = 16) {
   }
   return token;
 }
+*/
 
 /**
  * extract data form request , check krunga k database m h if yes res.send(already exit)
@@ -90,14 +92,21 @@ app.post("/signIn", async (req, res) => {
 
     console.log(foundUser);
     if (foundUser.userName == userName && foundUser.passWord === passWord) {
-      const token = generateToken();
-      return res.status(200).json({
-        email,
-        userName,
-        passWord,
-        token,
-      });
-      alert("user signIn successfully");
+      // const token = generateToken();
+      //generate token in by jwt method
+      jwt.sign(
+        { userName: userName },
+        JWT_SECRET,
+        { expiresIn: "1h" },
+        (err, token) => {
+          if (err) {
+            console.log(err);
+          }
+          res.status(200).json({
+            token: token,
+          });
+        }
+      );
     } else {
       return res.status(400).json({
         msg: "email and Password must be correct",
